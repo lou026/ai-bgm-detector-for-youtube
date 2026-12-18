@@ -51,3 +51,7 @@ For channels you're sure about, click "I'm sure it's AI" or "I'm sure it's human
 ## Quota
 
 The free quota is 10,000 units per day. Analyzing a new channel uses about 3–4 units.
+
+## License
+
+[MIT](LICENSE)
