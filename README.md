@@ -1,12 +1,14 @@
-# AI-BGM Detector (Chrome extension v0.1)
+# AI-BGM Detector (Chrome extension v0.1.1)
 
 Shows an "AI-generated suspicion score" panel (0–100) in the bottom-right corner of YouTube video and channel pages, and lists every reason behind the score.
 
 ## Installation
 
-1. Unzip the archive to get the `ai-bgm-detector` folder.
+1. Get the code, either way works:
+   - Clone it: `git clone https://github.com/lou026/ai-bgm-detector-for-youtube.git`
+   - Or click **Code → Download ZIP** on this page and unzip it.
 2. Open `chrome://extensions` in Chrome and turn on "Developer mode" in the top-right corner.
-3. Click "Load unpacked" and select the `ai-bgm-detector` folder.
+3. Click "Load unpacked" and select the `ai-bgm-detector-for-youtube` folder (the one that contains `manifest.json`).
 4. The settings page opens automatically. Follow the 4 steps on it to get a free YouTube API key and paste it in.
 5. Open any YouTube video or channel and the panel appears in the bottom-right corner. Click the extension icon to reopen the settings page.
 
