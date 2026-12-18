@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-BGM Detector settings</title>
+<style>
+  :root { --bg:#fafafa; --card:#fff; --fg:#0f0f0f; --muted:#606060; --line:#e5e5e5; --accent:#c4302b; --ok:#188038; --bad:#d93025; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#181818; --card:#212121; --fg:#f1f1f1; --muted:#aaa; --line:#3a3a3a; --accent:#ff6b63; --ok:#81c995; --bad:#f28b82; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 "Roboto",system-ui,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  ol { padding-left: 20px; margin: 0 0 16px; color: var(--muted); }
+  ol li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type=password], input[type=text] { flex: 1; min-width: 220px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-family: ui-monospace, Menlo, monospace; }
+  button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; cursor: pointer; }
+  button.primary { background: var(--fg); color: var(--card); border-color: var(--fg); }
+  button:hover { filter: brightness(.95); }
+  button:disabled { opacity: .5; cursor: default; }
+  .status { margin-top: 10px; min-height: 1.6em; }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; border-top: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); }
+  .tablewrap { overflow-x: auto; margin-bottom: 12px; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI-BGM Detector</h1>
+  <p class="sub">Open any YouTube video or channel page and a suspicion panel appears in the bottom-right corner. All data stays in your own browser.</p>
+
+  <section>
+    <h2>1. Enter your YouTube API key</h2>
+    <ol>
+      <li>Open the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> and create a new project (free).</li>
+      <li>Under “APIs &amp; Services → Library”, search for <b>YouTube Data API v3</b> and click “Enable”.</li>
+      <li>Under “APIs &amp; Services → Credentials”, click “Create credentials → API key” and copy the key.</li>
+      <li>Recommended: open the key and set “API restrictions” to allow only YouTube Data API v3.</li>
+    </ol>
+    <div class="row">
+      <input id="key" type="password" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+      <button id="save" class="primary">Save and test</button>
+    </div>
+    <div id="keyStatus" class="status"></div>
+    <p class="muted" hidden>Troubleshooting: <a id="directTest" target="_blank" rel="noopener">test this key directly in a new tab</a>. If the page won't load or keeps spinning, your browser can't reach Google. If it shows text containing <code>"error"</code>, that text explains what's wrong with the key. If it shows <code>"kind": "youtube#channelListResponse"</code>, both the key and your network are fine.</p>
+    <p class="muted">The free quota is 10,000 units per day. Analyzing a new channel uses about 3–4 units; the same channel is cached for 12 hours, so repeat visits cost nothing.</p>
+  </section>
+
+  <section>
+    <h2>2. Your labels (test set)</h2>
+    <p class="muted">Click “I'm sure it's AI” or “I'm sure it's human” in the panel and the result is recorded here. Once you have a few dozen, you can see how accurate the score really is.</p>
+    <div class="tablewrap"><table id="labels"></table></div>
+    <div class="row">
+      <button id="export">Export as JSON</button>
+      <button id="clearCache">Clear analysis cache</button>
+    </div>
+    <div id="labelStatus" class="status"></div>
+  </section>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
